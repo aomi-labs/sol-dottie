@@ -1,0 +1,11 @@
+{
+  "tool": "positions_view",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "text": "Connect a Solana wallet first."
+    }
+  }
+}

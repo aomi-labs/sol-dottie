@@ -1,0 +1,11 @@
+{
+  "tool": "settings_view",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "text": "**Your Dottie settings**\nQuick buys: 0.1 SOL, 0.5 SOL, 1 SOL\nSell buttons: 25%, 50%, 100%\nPay with: SOL; USDC for dollar buys it covers\nSlippage: Dottie's defaults (0.5% for SOL, stables, majors and stocks; 3–5% for memecoins)\nTo change, just tell me, e.g. \"set my buys to 0.25, 1 and 2 SOL\".\nSettings can't be saved here yet."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tool": "card",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "token is required",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

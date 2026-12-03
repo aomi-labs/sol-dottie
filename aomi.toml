@@ -1,0 +1,72 @@
+# Sol Dottie: one package (the tools) and one agent (Dottie's voice,
+# Telegram setup and wallet rules) built on Aomi's main agent.
+[project]
+# PLACEHOLDER: the publisher is the lowercased GitHub login of the account
+# whose builder key publishes this project (`aomi build whoami` prints it).
+# Replace it, and the `replace-me/dottie` ids below, before publishing.
+publisher = "replace-me"
+
+[[packages]]
+path = "packages/dottie"
+
+[[agents]]
+name = "dottie"
+display_name = "Sol Dottie"
+voice = "agents/dottie.md"
+chains = ["solana"]
+extends = "aomi/main"
+# Always on: Dottie's own tools and Jupiter, which prepares the swaps the
+# trade skill stages.
+packages = ["replace-me/dottie", "aomi/jupiter"]
+defaults = ["aomi/kamino", "aomi/marinade", "aomi/raydium", "aomi/orca"]
+exclude = ["tag:perps", "tag:prediction"]
+model_cost = "builder"
+audience = "public"
+allowed_origins = ["https://dottie.aomi.dev"]
+
+# A managed Solana wallet per user on first use; Dottie's own connections
+# start Instant. Users can switch to Ask.
+[agents.wallet_rules]
+default = "instant"
+families = ["svm"]
+agent = true
+create = true
+
+# Public research only in group chats. Wallet/account tools and the trading
+# shortcuts stay out, so personal requests continue in a DM.
+[agents.telegram.group]
+enabled = true
+tools = [
+    "dottie_signals",
+    "dottie_scan",
+    "dottie_find",
+    "dottie_token",
+    "dottie_people",
+    "dottie_chart",
+    "dottie_trades",
+    "dottie_holders",
+    "dottie_exit",
+    "dottie_check",
+    "dottie_assets",
+    "dottie_fluxbeam_quote",
+    "dottie_solomon_product",
+    "svm-reads",
+    "web",
+]
+
+# Telegram commands: the host runs these direct tools without the model.
+[[agents.shortcuts]]
+command = "buy"
+tool = "dottie_buy"
+
+[[agents.shortcuts]]
+command = "sell"
+tool = "dottie_sell"
+
+[[agents.shortcuts]]
+command = "positions"
+tool = "dottie_positions_view"
+
+[[agents.shortcuts]]
+command = "settings"
+tool = "dottie_settings_view"

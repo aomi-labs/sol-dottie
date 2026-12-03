@@ -1,0 +1,353 @@
+{
+  "tool": "buy",
+  "args": {
+    "accepted_risks": "contract security is unavailable",
+    "amount": "0.1 SOL",
+    "reviewed_wallet": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+    "slippage_bps": 500,
+    "token": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz"
+  },
+  "secrets": {},
+  "svm_wallet": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+  "svm_cluster": "mainnet-beta",
+  "svm_reads": [
+    {
+      "cluster": "mainnet-beta",
+      "method": "getAccountInfo",
+      "params": [
+        "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+        {
+          "commitment": "confirmed",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": {
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "data": {
+            "parsed": {
+              "type": "mint",
+              "info": {
+                "decimals": 6,
+                "mintAuthority": null,
+                "freezeAuthority": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "cluster": "mainnet-beta",
+      "method": "getTokenAccountsByOwner",
+      "params": [
+        "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+        {
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        },
+        {
+          "commitment": "confirmed",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": []
+      }
+    },
+    {
+      "cluster": "mainnet-beta",
+      "method": "getBalance",
+      "params": [
+        "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+        {
+          "commitment": "confirmed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": 2000000000
+      }
+    },
+    {
+      "cluster": "mainnet-beta",
+      "method": "getAccountInfo",
+      "params": [
+        "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+        {
+          "commitment": "confirmed",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": {
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "data": {
+            "parsed": {
+              "type": "mint",
+              "info": {
+                "decimals": 6,
+                "mintAuthority": null,
+                "freezeAuthority": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.jup.ag",
+        "path": "/swap/v1/quote",
+        "query": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "1000000000",
+          "slippageBps": "50"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Thu, 03 Dec 2026 12:00:00 GMT"
+        },
+        "body": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "1000000000",
+          "outAmount": "142310000",
+          "otherAmountThreshold": "141598450",
+          "slippageBps": 50,
+          "priceImpactPct": "0",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "label": "Whirlpool"
+              },
+              "percent": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.jup.ag",
+        "path": "/swap/v1/quote",
+        "query": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "amount": "100000000",
+          "slippageBps": "500"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Thu, 03 Dec 2026 12:00:00 GMT"
+        },
+        "body": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "inAmount": "100000000",
+          "outAmount": "90000000000",
+          "otherAmountThreshold": "85500000000",
+          "slippageBps": 500,
+          "priceImpactPct": "0.004",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "label": "Pump.fun Amm"
+              },
+              "percent": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.jup.ag",
+        "path": "/swap/v1/quote",
+        "query": {
+          "inputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "amount": "90000000000",
+          "slippageBps": "500"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Thu, 03 Dec 2026 12:00:00 GMT"
+        },
+        "body": {
+          "inputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "outputMint": "So11111111111111111111111111111111111111112",
+          "inAmount": "90000000000",
+          "outAmount": "95000000",
+          "otherAmountThreshold": "90250000",
+          "slippageBps": 500,
+          "priceImpactPct": "0.004",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "label": "Pump.fun Amm"
+              },
+              "percent": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.jup.ag",
+        "path": "/swap/v2/build",
+        "query": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "amount": "100000000",
+          "slippageBps": "500",
+          "taker": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "inAmount": "100000000",
+          "outAmount": "90000000000",
+          "otherAmountThreshold": "85500000000",
+          "slippageBps": 500,
+          "priceImpactPct": "0.004",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "label": "Pump.fun Amm"
+              },
+              "percent": 100
+            }
+          ],
+          "computeBudgetInstructions": [
+            {
+              "programId": "ComputeBudget111111111111111111111111111111",
+              "accounts": [
+                {
+                  "pubkey": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+                  "isSigner": true,
+                  "isWritable": true
+                }
+              ],
+              "data": "AsBuAAA="
+            }
+          ],
+          "setupInstructions": [],
+          "swapInstruction": {
+            "programId": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+            "accounts": [
+              {
+                "pubkey": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv",
+                "isSigner": true,
+                "isWritable": true
+              }
+            ],
+            "data": "5RfLl3rjrSo="
+          },
+          "addressLookupTableAddresses": []
+        }
+      }
+    }
+  ],
+  "expect": {
+    "prepared": {
+      "summary": {
+        "swap": {
+          "expected_out_raw": "90000000000",
+          "in_amount_raw": "100000000",
+          "input_mint": "So11111111111111111111111111111111111111112",
+          "minimum_out_raw": "85500000000",
+          "output_mint": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+          "price_impact_pct": 0.4,
+          "route": [
+            "Pump.fun Amm"
+          ],
+          "slippage_bps": 500
+        },
+        "text": "Preparing to buy **?** (`uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz`) with 0.1 SOL (~$14.23) · ≈90,000 ? · slippage 5%"
+      },
+      "txs": [
+        {
+          "args": {
+            "address_lookup_tables": [],
+            "commitment": null,
+            "compute_units": null,
+            "description": "Buy ? (uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz)",
+            "instructions": [
+              {
+                "accounts": [
+                  {
+                    "is_signer": true,
+                    "is_writable": true,
+                    "pubkey": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv"
+                  }
+                ],
+                "data_base64": "AsBuAAA=",
+                "program_id": "ComputeBudget111111111111111111111111111111"
+              },
+              {
+                "accounts": [
+                  {
+                    "is_signer": true,
+                    "is_writable": true,
+                    "pubkey": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv"
+                  }
+                ],
+                "data_base64": "5RfLl3rjrSo=",
+                "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+              }
+            ],
+            "kind": "dottie_buy",
+            "priority_microlamports": null,
+            "version": "legacy"
+          },
+          "evidence": 3,
+          "follow_up": {
+            "data": {
+              "side": "buy",
+              "symbol": "?",
+              "token": "uKHabaEbP6T5eSn4jDo6S5Ha8n3GcBgiZDeJzuXZfFz",
+              "wallet": "Gm5cm4KpqJYghgwCYZXryMfhFxjMKbTzhs3pVj61f4qv"
+            },
+            "note": "Report the buy once it lands.",
+            "tool": "traded"
+          },
+          "stage": "svm-stage-ix"
+        }
+      ]
+    }
+  }
+}

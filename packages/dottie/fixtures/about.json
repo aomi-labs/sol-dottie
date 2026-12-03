@@ -1,0 +1,15 @@
+{
+  "tool": "about",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "build": "v5.0",
+      "package": "dottie",
+      "sdk": "8.0.0",
+      "thread_id": "thread-1",
+      "world": 1
+    }
+  }
+}

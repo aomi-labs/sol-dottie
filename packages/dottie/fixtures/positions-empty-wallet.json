@@ -1,0 +1,121 @@
+{
+  "tool": "positions",
+  "args": {},
+  "svm_wallet": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.jup.ag",
+        "path": "/swap/v1/quote",
+        "query": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "1000000000",
+          "slippageBps": "50"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Thu, 03 Dec 2026 12:00:00 GMT"
+        },
+        "body": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "inAmount": "1000000000",
+          "outAmount": "142310000",
+          "otherAmountThreshold": "141598450",
+          "slippageBps": 50,
+          "priceImpactPct": "0",
+          "swapUsdValue": "142.31",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "label": "Whirlpool"
+              },
+              "percent": 100
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "secrets": {},
+  "expect": {
+    "data": {
+      "as_of": 1796299200,
+      "has_more": false,
+      "native_sol": 0.25,
+      "snapshot_at": 1796299200,
+      "sol_usd": 142.3,
+      "sources": [
+        "jupiter",
+        "rpc"
+      ],
+      "status": "ok",
+      "value_policy": "Token balances from Solana RPC, both token programs; dust and unpriced coins included when min_value_usd is 0. Values are GMGN prices (stables at $1), not cost basis. Use dottie_pnl for a coin's round.",
+      "wallet": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
+    }
+  },
+  "svm_cluster": "mainnet-beta",
+  "svm_reads": [
+    {
+      "cluster": "mainnet-beta",
+      "method": "getTokenAccountsByOwner",
+      "params": [
+        "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        {
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "commitment": "confirmed",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": []
+      }
+    },
+    {
+      "cluster": "mainnet-beta",
+      "method": "getTokenAccountsByOwner",
+      "params": [
+        "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        {
+          "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "commitment": "confirmed",
+          "encoding": "jsonParsed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": []
+      }
+    },
+    {
+      "cluster": "mainnet-beta",
+      "method": "getBalance",
+      "params": [
+        "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        {
+          "commitment": "confirmed"
+        }
+      ],
+      "result": {
+        "context": {
+          "slot": 7
+        },
+        "value": 250000000
+      }
+    }
+  ]
+}

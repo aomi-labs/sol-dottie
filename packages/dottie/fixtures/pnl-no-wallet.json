@@ -1,0 +1,18 @@
+{
+  "tool": "pnl",
+  "args": {
+    "token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "NO_WALLET",
+        "message": "no Solana wallet given and none connected; ask for an address or to connect",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

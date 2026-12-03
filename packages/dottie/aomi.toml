@@ -1,0 +1,146 @@
+[package]
+name = "dottie"
+display_name = "Sol Dottie"
+description = "Solana trading friend: memecoin research on GMGN, real traders and theses from Fomo, Jupiter exit quotes, holdings, history and receipt-based PnL cards, Telegram quick buys and sells."
+world = 1
+chains = ["solana"]
+tags = ["dex", "data", "social"]
+# The quick buy and sell stage Jupiter swap instructions: Aomi's Jupiter
+# evaluator checks them, as it does for the jupiter package.
+guards = "guards.json"
+skills = [
+    { id = "dottie_research", path = "skills/research.md", description = "Find and judge Solana memecoins and small coins: what KOLs, smart money and top Fomo traders are buying, what's trending in a market-cap band, pump.fun and other curves near graduation, opinions on a ticker or mint, charts, who is buying or dumping, holders and the dev, what holders say, wallets, bag checks, and whether a size can get out. Not needed for SOL, stables or stock tokens." },
+    { id = "dottie_trade", path = "skills/trade.md", description = "Execute a requested Solana buy, sell or send through Jupiter (jupiter_prepare, then simulate and commit). Use dottie_token mode trade for small-coin buy checks; preserve simulation and wallet consent." },
+    { id = "dottie_card", path = "skills/card.md", description = "PnL cards: a shareable image of a trade's profit, after a sell that closes a position, when the user asks for a pnl or flex card, or for a \"Redraw my … card\" message from a card's button." },
+    { id = "dottie_watch", path = "skills/watch.md", description = "Set, list or cancel alerts on a Solana coin: tell me when the curve hits X%, the price crosses a level, the dev sells, KOLs pile in." },
+    { id = "dottie_settings", path = "skills/settings.md", description = "Change quick-action settings: the Telegram buy and sell buttons, what pays for quick buys (SOL or USDC), default slippage." },
+    { id = "dottie_fluxbeam", path = "skills/fluxbeam.md", description = "FluxBeam only when the user names it: direct WSOL/FLUXB quotes and why FluxBeam execution is disabled." },
+    { id = "dottie_earn", path = "skills/earn.md", description = "Yield on Solana: Solomon USDv rewards and a wallet's enrollment, plus Kamino lending and Marinade staking through their packages, without inventing yield." },
+]
+
+# `buy` and `sell` (Telegram quick actions) stage Jupiter swap instructions;
+# the host refuses a stage outcome whose family is not declared here.
+[capabilities]
+transactions = ["svm"]
+
+[limits]
+timeout_s = 45
+
+[[secrets]]
+name = "GMGN_API_KEY"
+owner = "builder"
+description = "GMGN OpenAPI key for discovery boards, KOL and smart-money feeds, token research and wallet records"
+required = true
+hosts = ["openapi.gmgn.ai"]
+header = "x-apikey"
+
+[[secrets]]
+name = "FOMO_API_KEY"
+owner = "builder"
+description = "Fomo API key for top traders, their positions and token theses (credits)"
+required = false
+hosts = ["api.fomoapi.io"]
+header = "authorization"
+format = "Bearer {}"
+
+[[secrets]]
+name = "JUPITER_API_KEY"
+owner = "builder"
+description = "Jupiter API key for exit quotes and swap builds; keyless requests are paced"
+required = false
+hosts = ["api.jup.ag"]
+header = "x-api-key"
+
+# Dottie's settings Worker (worker/index.js). PLACEHOLDER host: replace it
+# (here and in src/providers/settings.rs) with the deployed Worker's host.
+[[secrets]]
+name = "DOTTIE_SETTINGS_TOKEN"
+owner = "builder"
+description = "Bearer token for Dottie's settings Worker; unset means default quick-action settings"
+required = false
+hosts = ["dottie-settings.aomi-labs.workers.dev"]
+header = "authorization"
+format = "Bearer {}"
+
+[network]
+hosts = [
+    "openapi.gmgn.ai",
+    "api.fomoapi.io",
+    "api.jup.ag",
+    "api.rugcheck.xyz",
+    "api.fluxbeam.xyz",
+    "yaas.solomonlabs.io",
+    "dottie-settings.aomi-labs.workers.dev",
+]
+
+# GMGN's free plan allows about 5 weight a second per IP and bans bursts;
+# keep 4 weight per 1.4 s, heavier routes weighed as GMGN documents them.
+[[network.pace]]
+host = "openapi.gmgn.ai"
+rate = "4/1400ms"
+burst = 5
+max_wait = "8s"
+weights = { "/v1/market/rank" = 3, "/v1/trenches" = 3, "/v1/market/token_signal" = 3, "/v1/market/token_top_holders" = 5, "/v1/market/token_top_traders" = 5, "/v1/user/wallet_stats" = 3, "/v1/user/wallet_activity" = 3, "/v1/user/created_tokens" = 2, "/v1/market/token_kline" = 2 }
+
+# Fomo allows 20 requests a minute per key; every call spends credits.
+[[network.pace]]
+host = "api.fomoapi.io"
+rate = "18/60s"
+max_wait = "8s"
+
+# Keyless Jupiter allows about one request per two seconds per IP.
+[[network.pace]]
+host = "api.jup.ag"
+rate = "1/2200ms"
+burst = 1
+max_wait = "6s"
+skip_with = "JUPITER_API_KEY"
+
+[[network.pace]]
+host = "api.rugcheck.xyz"
+rate = "1/1s"
+max_wait = "6s"
+
+[[network.pace]]
+host = "api.fluxbeam.xyz"
+rate = "1/1s"
+max_wait = "6s"
+
+[[network.pace]]
+host = "yaas.solomonlabs.io"
+rate = "1/1s"
+max_wait = "6s"
+
+# Read-only agents refuse tools that write off-chain. Only settings_set
+# writes (the settings Worker); buy and sell stage on-chain transactions.
+[tools]
+signals = { writes = false }
+scan = { writes = false }
+find = { writes = false }
+token = { writes = false }
+people = { writes = false }
+chart = { writes = false }
+trades = { writes = false }
+holders = { writes = false }
+wallet = { writes = false }
+exit = { writes = false }
+check = { writes = false }
+card = { writes = false }
+history = { writes = false }
+positions = { writes = false }
+pnl = { writes = false }
+about = { writes = false }
+assets = { writes = false }
+preview = { writes = false }
+buy = { writes = false }
+sell = { writes = false }
+traded = { writes = false }
+positions_view = { writes = false }
+settings_view = { writes = false }
+settings_get = { writes = false }
+settings_set = { writes = true }
+fluxbeam_quote = { writes = false }
+fluxbeam_prepare = { writes = false }
+solomon_product = { writes = false }
+solomon_position = { writes = false }
+solomon_prepare = { writes = false }

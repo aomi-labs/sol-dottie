@@ -1,0 +1,13 @@
+{
+  "tool": "preview",
+  "args": {
+    "token": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "text": "`zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz` is not a Solana mint or address; resolve tickers with dottie_find"
+    }
+  }
+}

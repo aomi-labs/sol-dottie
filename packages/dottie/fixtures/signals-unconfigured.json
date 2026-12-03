@@ -1,0 +1,16 @@
+{
+  "tool": "signals",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "UNCONFIGURED",
+        "message": "gmgn data is not configured for this app",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

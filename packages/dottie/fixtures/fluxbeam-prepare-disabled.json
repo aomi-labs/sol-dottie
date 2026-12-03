@@ -1,0 +1,16 @@
+{
+  "tool": "fluxbeam_prepare",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "PAYLOAD_VERIFICATION_REQUIRED",
+        "message": "Direct quotes work. FluxBeam write preparation remains disabled until ATA setup, SOL wrapping, Token-2022 fees and the full payload are independently validated and rehearsed through the host. No transaction was built or sent."
+      },
+      "status": "unavailable",
+      "transaction": null
+    }
+  }
+}

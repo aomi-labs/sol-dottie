@@ -1,0 +1,41 @@
+{
+  "tool": "settings_get",
+  "args": {},
+  "secrets": {
+    "DOTTIE_SETTINGS_TOKEN": "test-token"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "dottie-settings.aomi-labs.workers.dev",
+        "path": "/api/settings/account-1"
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "buy": [
+            0.25,
+            1,
+            2
+          ],
+          "pay": "usdc",
+          "slippage_bps": 100
+        }
+      }
+    }
+  ],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "Saved settings are invalid; review /settings before trading.",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

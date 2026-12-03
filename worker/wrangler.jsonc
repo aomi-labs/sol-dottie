@@ -2,11 +2,14 @@
 // account. Nothing here is deployed automatically.
 //
 // Local:  npx wrangler dev -c worker/wrangler.jsonc --var SETTINGS_TOKEN:local-dev-token
-//         then set DOTTIE_SETTINGS_URL=http://127.0.0.1:8787 and
-//         DOTTIE_SETTINGS_TOKEN=local-dev-token as the app's secrets.
+//         (pnpm test:settings tests it without a package).
 // Deploy: create the namespace once (npx wrangler kv namespace create dottie-settings),
 //         put its id below, then npx wrangler secret put SETTINGS_TOKEN -c worker/wrangler.jsonc
-//         and npx wrangler deploy -c worker/wrangler.jsonc.
+//         and npx wrangler deploy -c worker/wrangler.jsonc. Then put the
+//         Worker's host in packages/dottie/aomi.toml and
+//         packages/dottie/src/providers/settings.rs (a placeholder today),
+//         publish, and set the same token as the package's
+//         DOTTIE_SETTINGS_TOKEN secret.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "dottie-settings",

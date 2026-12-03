@@ -1,0 +1,11 @@
+{
+  "tool": "sell",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "text": "Which coin? Send `/sell <mint> <amount>`, e.g. `/sell Dez… 50%`."
+    }
+  }
+}

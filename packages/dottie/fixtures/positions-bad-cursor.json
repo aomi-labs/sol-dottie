@@ -1,0 +1,19 @@
+{
+  "tool": "positions",
+  "args": {
+    "wallet": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+    "cursor": "not a cursor"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "invalid page cursor; start again without cursor",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "tool": "fluxbeam_quote",
+  "args": {
+    "input_mint": "So11111111111111111111111111111111111111112",
+    "output_mint": "FLUXBmPhT3Fd1EDVFdg46YREqHBeNypn1h4EbnTzWERX",
+    "amount": "1000000",
+    "slippage_bps": 50
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "api.fluxbeam.xyz",
+        "path": "/v1/quote",
+        "query": {
+          "inputMint": "So11111111111111111111111111111111111111112",
+          "outputMint": "FLUXBmPhT3Fd1EDVFdg46YREqHBeNypn1h4EbnTzWERX",
+          "amount": "1000000",
+          "slippageBps": "50"
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "quote": {
+            "inputMint": "So11111111111111111111111111111111111111112",
+            "outputMint": "FLUXBmPhT3Fd1EDVFdg46YREqHBeNypn1h4EbnTzWERX",
+            "amountIn": 1000000,
+            "outAmount": 2480000,
+            "minimumOut": 2467600,
+            "program": "FLUXubRmkEi2q6K3Y9kBPg9248ggaZVsoSFhtJHSrm1X",
+            "pool": "GeNc51GBjhXiYruWrx6VPh6xMNeTjYb5hUBpFJi9cW27"
+          }
+        }
+      }
+    }
+  ],
+  "secrets": {},
+  "expect": {
+    "data": {
+      "quote": {
+        "amount_in_base_units": "1000000",
+        "executable": false,
+        "input_mint": "So11111111111111111111111111111111111111112",
+        "minimum_out_base_units": "2467600",
+        "note": "Indicative direct quote. FLUXB has Token-2022 transfer fees; net wallet output and full transaction payload are not verified. Preparation is disabled; never label this a completed trade.",
+        "output_mint": "FLUXBmPhT3Fd1EDVFdg46YREqHBeNypn1h4EbnTzWERX",
+        "pool": "GeNc51GBjhXiYruWrx6VPh6xMNeTjYb5hUBpFJi9cW27",
+        "program": "FLUXubRmkEi2q6K3Y9kBPg9248ggaZVsoSFhtJHSrm1X",
+        "quoted_out_base_units": "2480000",
+        "slippage_bps": 50,
+        "venue": "FluxBeam"
+      },
+      "sources": [
+        "fluxbeam"
+      ],
+      "status": "ok"
+    }
+  }
+}

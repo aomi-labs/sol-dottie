@@ -1,0 +1,27 @@
+{
+  "tool": "solomon_product",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "product": {
+        "apr": null,
+        "decimals": 6,
+        "direct_mint": "Approved counterparties only; not an app action.",
+        "enrollment": "One-time ownership proof and current terms; the current app uses challenge/proof APIs.",
+        "mint": "USDvUSpnhCr9yBgj3UyVrD239HRUv4RsHwH2FxsWuMk",
+        "model": "Hold USDv and opt in to eligible rewards; no staking, wrapping or deposit into the old sUSDv vault.",
+        "name": "Solomon USDv",
+        "product_url": "https://app.solomonlabs.org/",
+        "supported_actions": [
+          "product_info",
+          "wallet_status"
+        ],
+        "write_status": "disabled_pending_verified_proof_flow"
+      },
+      "source": "https://docs.solomonlabs.org/usdv/how-it-works",
+      "verified_on": "2026-11-02"
+    }
+  }
+}

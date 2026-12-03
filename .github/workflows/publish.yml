@@ -1,0 +1,37 @@
+# Publishes the dottie package (and the Dottie agent in the root aomi.toml)
+# to Aomi through Aomi's reusable workflow, which builds the components in
+# this repo's CI and runs `aomi build publish`. Aomi never compiles builder
+# source.
+#
+# Manual only. It needs the repository (or `aomi` environment) secret
+# AOMI_BUILDER_KEY: a builder key from aomi.build -> Keys for the account
+# whose lowercased GitHub login is the `publisher` in aomi.toml. Without
+# that secret this workflow fails at the publish step.
+name: Publish to Aomi
+on:
+  workflow_dispatch:
+    inputs:
+      promote:
+        description: Promote the published releases (make them current)
+        type: boolean
+        default: false
+      build-url:
+        description: Aomi Build to publish to
+        type: choice
+        options:
+          - https://aomi.build
+          - https://staging.aomi.build
+        default: https://aomi.build
+permissions:
+  contents: read
+jobs:
+  publish:
+    uses: aomi-labs/aomi/.github/workflows/publish-packages.yml@main
+    with:
+      root: .
+      promote: ${{ inputs.promote }}
+      cli-version: 2.0.1
+      rust-toolchain: 1.98.0
+      build-url: ${{ inputs.build-url }}
+    secrets:
+      AOMI_BUILDER_KEY: ${{ secrets.AOMI_BUILDER_KEY }}

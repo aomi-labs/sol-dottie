@@ -8,7 +8,7 @@ const WELCOME_TITLE = "Hi, I’m Dottie. What should we check?";
 
 // The suggestion chips put a starter prompt in the composer. They never send:
 // the visitor reads it, finishes it and presses send. They stay within what the
-// Rust app in apps/dottie can answer.
+// Aomi package in packages/dottie can answer.
 const SUGGESTIONS = [
   { label: "Check a token", prompt: "Check this token with RugCheck before I buy: " },
   { label: "Quote 0.01 SOL → FLUXB", prompt: "Quote a FluxBeam swap of 0.01 SOL into FLUXB." },

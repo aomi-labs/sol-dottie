@@ -1,0 +1,11 @@
+{
+  "tool": "buy",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "text": "Which coin? Send `/buy <mint> <amount>`, e.g. `/buy Dez… 0.5`, or paste its mint."
+    }
+  }
+}

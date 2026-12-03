@@ -1,0 +1,77 @@
+{
+  "tool": "settings_set",
+  "args": {
+    "slippage_bps": 300
+  },
+  "secrets": {
+    "DOTTIE_SETTINGS_TOKEN": "test-token"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "host": "dottie-settings.aomi-labs.workers.dev",
+        "path": "/api/settings/account-1"
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "host": "dottie-settings.aomi-labs.workers.dev",
+        "path": "/api/settings/account-1",
+        "body": {
+          "buy": [
+            "0.1 SOL",
+            "0.5 SOL",
+            "1 SOL"
+          ],
+          "pay": "auto",
+          "sell": [
+            "25%",
+            "50%",
+            "100%"
+          ],
+          "slippage_bps": 300
+        }
+      },
+      "reply": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "ok": true
+        }
+      }
+    }
+  ],
+  "expect": {
+    "data": {
+      "saved": {
+        "buy": [
+          "0.1 SOL",
+          "0.5 SOL",
+          "1 SOL"
+        ],
+        "pay": "auto",
+        "sell": [
+          "25%",
+          "50%",
+          "100%"
+        ],
+        "slippage_bps": 300
+      },
+      "sources": [
+        "settings"
+      ],
+      "status": "ok"
+    }
+  }
+}

@@ -2,18 +2,23 @@
 
 Sol Dottie is the Solana sidekick from the "Ship a Financial Agent in an Hour"
 clinic (Solana Hacker House London, Breakpoint 2026). This repo holds the site
-and the Rust Aomi app behind it.
+and the Aomi project behind it: one package and one agent.
 
-- `apps/dottie/`: the dynamic Aomi app, "Hoodit for Solana": memecoin research
-  on GMGN (`chain=sol`), real traders and theses from Fomo, Jupiter exit
-  quotes, Solana holdings, history and receipt-based PnL cards, watches,
-  Telegram quick actions and settings. FluxBeam quotes and Solomon USDv reads
-  live in their own skills.
+- `aomi.toml`: the project root. `[project] publisher`, the package list and
+  the `dottie` agent (voice, chains, packages, Telegram group tools and
+  shortcuts, wallet rules).
+- `packages/dottie/`: the Aomi package, "Hoodit for Solana", built on aomi-sdk
+  8 as a `wasm32-wasip2` component: memecoin research on GMGN (`chain=sol`),
+  real traders and theses from Fomo, Jupiter exit quotes, Solana holdings,
+  history and receipt-based PnL cards, watches, Telegram quick actions and
+  settings. FluxBeam quotes and Solomon USDv reads live in their own skills.
+  `aomi.toml` declares hosts, secrets, pacing and the `svm` transaction family;
+  `skills/` holds the playbooks and `fixtures/` the recorded test cases.
+- `agents/dottie.md`: Dottie's voice, loaded by the agent.
 - `worker/`: the settings Worker (Cloudflare KV) behind quick-action settings.
 - `web/`: the landing page and live desk, a Vite and React site on the published
   `@aomi-labs/widget` (4.0.2). It comes from the `dottie.html` design, in the
   workshop palette (#8E44AD, #A3D9A1, #F5B041, #D5DBDB, #6C3483).
-- `.aomi/config.json`: the repository import for Aomi Build.
 - `docs/`: integration evidence, validation notes, release gates and the
   workshop script.
 - `client/`: Node scripts that chat with a running Dottie, the same shape as
@@ -22,7 +27,10 @@ and the Rust Aomi app behind it.
 - `tests/evals/`, `scripts/check-trace.mjs`: hosted conversation cases and the
   checker for normalized host traces.
 
-Node 22.12+ and Rust 1.93.0 are required. `web/` and `client/` form one pnpm
+Node 22.12+, Rust 1.98.0 with the `wasm32-wasip2` target (`rust-toolchain.toml`
+installs both) and the Aomi CLI `@aomi-labs/cli@2.0.1` are required. npm's
+`latest` tag still points at an old CLI, so install the exact version:
+`npm i -g @aomi-labs/cli@2.0.1` (or `@next`). `web/` and `client/` form one pnpm
 workspace. The root `pnpm-lock.yaml` and `Cargo.lock` pin dependencies.
 
 ## Run the site
@@ -71,16 +79,13 @@ Defaults live in `web/src/site-config.ts`. A Vite env var in `web/.env.local`
 
 ## Telegram groups
 
-`apps/dottie/aomi.toml` opts Dottie into group chats with an explicit public
-research tool allowlist: token discovery, charts, holders, traders, exit quotes,
-Solana reads and web research. Personal wallet/account tools and direct trading
-shortcuts are excluded; the host continues personal or trading requests in the
-asker's DM.
-
-Group support requires the backend group-mode changes from
-[product-mono#1675](https://github.com/aomi-labs/product-mono/pull/1675). Deploy
-that backend first, then deploy and activate this app revision. The existing
-`main` workflow deploys and activates Dottie on staging.
+The root `aomi.toml` (`[agents.telegram.group]`) opts the Dottie agent into
+group chats with an explicit public research tool allowlist: token discovery,
+charts, holders, traders, exit quotes, Solana reads and web research. Personal
+wallet/account tools and direct trading shortcuts are excluded; the host
+continues personal or trading requests in the asker's DM. `/buy`, `/sell`,
+`/positions` and `/settings` are `[[agents.shortcuts]]` that run Dottie's direct
+tools without the model.
 
 In a group, use `/ask@<bot_username> <question>`, mention Dottie, or reply to her
 message. For mentions to work reliably, disable privacy mode through BotFather
@@ -89,44 +94,50 @@ message. For mentions to work reliably, disable privacy mode through BotFather
 Start Dottie in a private chat once so she can send DM handoffs directly;
 otherwise, follow the Open chat button she posts for the asker.
 
-## Test the app
+## Test the package
 
 ```sh
-pnpm test:app                                    # cargo test
+cargo test                                       # unit, replay and fixture tests
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --check
+cargo build --target wasm32-wasip2 --release     # target/wasm32-wasip2/release/dottie.wasm
+aomi build doctor                                # publish's manifest checks, no build
+aomi build test                                  # builds the component, runs fixtures/
 pnpm test:trace                                  # trace checker rules
 pnpm test:settings                               # settings Worker
-cargo build --release -p dottie                  # target/release/libdottie.so on Linux
 ```
 
-The replay, direct-trade and PnL tests run on recorded responses, no network.
-`scripts/dottie-record-replay.py` re-records the replay fixture (read-only; the
-GMGN key is shared with Hoodit's bot, so run it once).
+`packages/dottie/fixtures/*.json` are recorded cases, one or more per tool:
+the tool's arguments, the secrets and wallet in scope, every HTTP exchange and
+Solana read it makes, and the exact outcome (data, a staged transaction, or an
+error). `cargo test` runs them natively through `run_fixtures!`; `aomi build
+test` runs the same files against the built component. GMGN signs each
+request with a fresh timestamp and client id, so GMGN-backed tools have
+fixtures only for the cases that make no GMGN request. The replay, direct-trade
+and PnL tests in `packages/dottie/tests/` cover those tools on recorded GMGN,
+Fomo, Jupiter and RPC responses, offline.
 
-Live read-only dispatch signs nothing. Keys come from the environment:
+### Package secrets
 
-```sh
-set -a; . ~/.config/hoodit/gmgn.env; . ~/.config/dottie/fomo.env; set +a
-cargo run -p dottie --example read -- manifest
-cargo run -p dottie --example read -- dottie_token '{"token":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"}'
-cargo run -p dottie --example read -- --plan apps/dottie/tests/fixtures/replay-plan.json
-```
-
-Run several calls as one `--plan`: each process has its own provider gate.
-
-### App secrets
+Builder secrets are `[[secrets]]` slots in `packages/dottie/aomi.toml`; the host
+injects each as a header on its own hosts, and the package only sees whether
+it is set. Set them with `aomi build secret set dottie <NAME>` once the package
+is published.
 
 | Secret | Needed | Used for |
 | --- | --- | --- |
 | `GMGN_API_KEY` | required | boards, token research, KOL and smart-money feeds, wallets, history |
 | `FOMO_API_KEY` | optional | top traders, positions, theses, Fomo warnings (credits) |
-| `JUPITER_API_KEY` | optional | exit quotes; keyless quotes are paced to one per 2.2 s |
-| `SOLANA_RPC_URL` | optional | holdings, mint accounts, PnL receipts; default public mainnet-beta |
-| `DOTTIE_SETTINGS_URL`, `DOTTIE_SETTINGS_TOKEN` | optional | saved quick-action settings; unset means defaults (0.1/0.5/1 SOL buys, 25/50/100% sells) |
+| `JUPITER_API_KEY` | optional | exit quotes and quick-trade builds; keyless calls are paced to one per 2.2 s |
+| `DOTTIE_SETTINGS_TOKEN` | optional | saved quick-action settings; unset means defaults (0.1/0.5/1 SOL buys, 25/50/100% sells) |
 
-For local settings: `npx wrangler dev -c worker/wrangler.jsonc --var SETTINGS_TOKEN:local-dev-token`,
-then point `DOTTIE_SETTINGS_URL` at `http://127.0.0.1:8787`.
+Solana reads (holdings, mint accounts, PnL receipts) go through the host's
+`svm-read` on mainnet-beta, so there is no RPC URL to configure.
+
+The settings Worker's host is a placeholder, `dottie-settings.aomi-labs.workers.dev`,
+in `packages/dottie/aomi.toml` and `src/providers/settings.rs`. Deploy
+`worker/` (see `worker/wrangler.jsonc`) and put its real host in both places
+before setting `DOTTIE_SETTINGS_TOKEN`.
 
 ## What works today
 
@@ -134,19 +145,22 @@ then point `DOTTIE_SETTINGS_URL` at `http://127.0.0.1:8787`.
 | --- | --- |
 | Site, concept desk and live desk | Implemented. The real widget needs a hosted app ID. |
 | Research: boards, find, card, chart, trades, holders, signals, wallets, exit | Implemented on GMGN `chain=sol`, mint accounts, RugCheck summaries and Jupiter quotes. |
-| Real traders (`dottie_people`) | Implemented on the Fomo API, gated to 18 requests a minute and cached. |
+| Real traders (`dottie_people`) | Implemented on the Fomo API, paced by the host to 18 requests a minute. |
 | Positions, history, PnL and PnL cards | Implemented: RPC holdings on both token programs, GMGN history, receipts from `getTransaction`. |
-| Telegram quick actions (paste a mint, /buy, /sell, /positions, /settings) | Direct tools return `stage_jupiter_swap`; the host stages, simulates and commits. Needs the host's svm direct path. |
-| FluxBeam WSOL/FLUXB quotes, Solomon USDv reads | In the `dottie/fluxbeam` and `dottie/earn` skills. |
+| Telegram quick actions (/buy, /sell, /positions, /settings) | Direct tools. A reviewed buy or sell builds the exact Jupiter swap and returns it staged (`svm` instructions); the host simulates it and the wallet approves. `dottie_traded` reports it once it lands. |
+| Model trades | The `dottie_trade` skill prepares swaps with Aomi's `jupiter` package (`jupiter_prepare`). |
+| FluxBeam WSOL/FLUXB quotes, Solomon USDv reads | In the `dottie_fluxbeam` and `dottie_earn` skills. |
 | FluxBeam trade preparation, Solomon enrollment | Disabled until verified. |
 
-The app never signs or broadcasts. Common Solana capabilities come from the
-existing Aomi skills through the `aomi-core` and `svm-core` namespaces.
+The package never signs or broadcasts: it stages, and the host simulates and
+asks the wallet. Common Solana capabilities come from Aomi's packages
+(`aomi/jupiter` always on; Kamino, Marinade, Raydium and Orca by default).
 
-One process-wide request path paces every provider: GMGN's weight window,
-Fomo's per-minute cap, keyless Jupiter and the public RPC. It shares
-identical requests, caches reads and falls back to an aged answer (said as a
-gap) when a provider is down. Quotes are never served stale.
+The host paces every provider from `[[network.pace]]`: GMGN's weight window,
+Fomo's per-minute cap and keyless Jupiter. Within a call, Dottie shares
+identical requests and caches reads. Each call starts fresh, so a PnL card's
+id carries the card itself (a redraw needs no stored state) and a page
+cursor carries its own position.
 
 ## Chat from Node
 
@@ -160,42 +174,59 @@ pnpm tour
 
 `tour` runs scripted sessions against the hosted app. It
 prints each tool call and the final reply. Bump `BUILD` in
-`apps/dottie/src/lib.rs` on every change so `dottie_about` shows which build
+`packages/dottie/src/lib.rs` on every change so `dottie_about` shows which build
 answered.
 
-## Run a full local stack
+## Publish
 
-`scripts/local-stack.sh` runs the site against a local Aomi stack that has
-loaded `apps/dottie`:
+Publishing is the builder's own step: the CLI builds the components locally
+(or in this repo's CI) and uploads them. Aomi never compiles this source.
+
+1. Set `[project] publisher` in `aomi.toml`. It is a placeholder,
+   `replace-me`: the publisher is the lowercased GitHub login of the account
+   whose builder key publishes (`aomi build whoami`). Replace the
+   `replace-me/dottie` id in `[[agents]] packages` with it too.
+2. Create a builder key at aomi.build -> Keys and give it to the CLI as
+   `AOMI_BUILDER_KEY` (or `--key-file`).
+3. Check, then publish and make the release current:
+
+   ```sh
+   aomi build doctor
+   aomi build test
+   aomi build publish --promote
+   ```
+
+   Staging: prefix the commands with `AOMI_BUILD_URL=https://staging.aomi.build`.
+4. Set the package secrets: `aomi build secret set dottie GMGN_API_KEY` (it
+   reads the value from stdin or a prompt), and the optional ones above.
+
+CI can do step 3: the manual **Publish to Aomi** workflow
+(`.github/workflows/publish.yml`) calls Aomi's reusable
+`publish-packages.yml` and needs the repository secret `AOMI_BUILDER_KEY`.
+`Checks` builds, tests and runs `aomi build doctor` and `aomi build test` on
+every push; it never publishes.
+
+### Review and testing
+
+A new package is live but unlisted. To try it before review, create an
+activation code and activate it on a tester's account:
 
 ```sh
-scripts/local-stack.sh start    # compile the app, start the stack and the site
-scripts/local-stack.sh status
-scripts/local-stack.sh stop
+aomi build codes create dottie        # builder: prints a code, shown once
+aomi library activate                 # tester: asks for the code
+aomi library on <publisher>/dottie    # tester: activation alone leaves an unverified package off
 ```
 
-It needs `aomi-dev`, `aomi-build`, `psql`, the local Supabase Postgres on port
-54322, and `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `ANTHROPIC_API_KEY` in the
-environment. The stack runs in its own `dottie-local` workspace with its own
-database, so other local stacks keep running. The portal is at
-`http://localhost:8078`.
-
-The script writes `web/.env.local` with the local application ID. It also sets
-`VITE_DOTTIE_SHOW_MODEL=1`, which shows the model picker. Pick a model whose
-supplier has credit, such as `anthropic:claude-sonnet-5-5`.
+An Aomi operator reviews the release's capability envelope (hosts, secret
+slots, the `svm` transaction family, guards) and lists it. Later releases with
+the same or a narrower envelope stay verified; a wider one (a new host, secret
+or transaction family) waits for review again.
 
 ## Live chat setup
 
-The site needs an application ID from a host that has loaded `apps/dottie`. No
-hosted ID exists yet. For a local one, use `scripts/local-stack.sh`.
-
-1. Import this repository root in Aomi Build, or use a local backend that loads
-   the app.
-2. Run the platform's SDK and manifest preflight before activation. This repo's
-   v3 app pins SDK 7.0.0 (FFI 1) and requires the renamed Solana host tools.
-   See [the version split](docs/sdk-versions.md). Record the activated commit and app ID.
-3. Set `VITE_DOTTIE_APPLICATION_ID` and `VITE_AOMI_API_URL` in `web/.env.local`,
+1. Publish the package and agent as above. Record the release and the agent.
+2. Set `VITE_DOTTIE_APPLICATION_ID` and `VITE_AOMI_API_URL` in `web/.env.local`,
    or open `http://localhost:3004/?application_id=<id>`.
-4. Point the existing Telegram adapter at the same app.
-5. Complete the [release gates](docs/release.md). A successful compile does not
+3. Point the Telegram adapter at the same agent.
+4. Complete the [release gates](docs/release.md). A successful build does not
    prove hosted skill activation or trades.

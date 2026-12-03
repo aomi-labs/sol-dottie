@@ -1,7 +1,13 @@
 [workspace]
 resolver = "3"
-members = ["apps/dottie"]
+members = ["packages/dottie"]
 
 [workspace.dependencies]
-# aomi-build reads the SDK pin from the repo root; it must use the backend-supported FFI contract.
-aomi-sdk = "=7.0.0"
+# Aomi SDK 8 is not on crates.io; pin the revision the package runtime and
+# Aomi's own packages build against.
+aomi-sdk = { git = "https://github.com/aomi-labs/aomi-sdk", rev = "6bbd16f855dca1c257696fed220833951246138d" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

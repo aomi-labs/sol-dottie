@@ -1,0 +1,18 @@
+{
+  "tool": "trades",
+  "args": {
+    "token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "UNCONFIGURED",
+        "message": "gmgn data is not configured for this app",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

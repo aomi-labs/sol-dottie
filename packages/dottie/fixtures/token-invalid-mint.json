@@ -1,0 +1,18 @@
+{
+  "tool": "token",
+  "args": {
+    "token": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "`zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz` is not a Solana mint or address; resolve tickers with dottie_find",
+        "retry_in_this_answer": false
+      },
+      "status": "error"
+    }
+  }
+}

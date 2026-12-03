@@ -1,0 +1,28 @@
+{
+  "tool": "traded",
+  "args": {},
+  "continuation": {
+    "commit_id": "c-1",
+    "state": {
+      "side": "buy",
+      "token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "wallet": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
+    },
+    "tx_hash": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+    "commit_state": "confirmed"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "commit_state": "confirmed",
+      "controls": [],
+      "side": "buy",
+      "signature": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+      "text": "Bought **Bonk** (`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`). Signature `5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555`.",
+      "token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "wallet": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin"
+    }
+  }
+}

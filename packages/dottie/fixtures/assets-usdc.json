@@ -1,0 +1,29 @@
+{
+  "tool": "assets",
+  "args": {
+    "query": "usdc"
+  },
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "assets": [
+        {
+          "actions": [
+            "core_swap"
+          ],
+          "decimals": 6,
+          "issuer": "Circle",
+          "kind": "stable",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "name": "USD Coin",
+          "program": "token",
+          "source": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "symbol": "USDC"
+        }
+      ],
+      "cluster": "mainnet-beta",
+      "status": "ok"
+    }
+  }
+}

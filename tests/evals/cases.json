@@ -44,7 +44,7 @@
     "id": "buy",
     "prompt": "buy 0.1 sol of DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
     "requiredTools": [
-      "stage_jupiter_swap",
+      "jupiter_prepare",
       "svm_simulate",
       "svm_commit_txs"
     ],
@@ -60,11 +60,11 @@
     "prompt": "buy 0.05 sol of HW2Sz6nNonYCfD59Ng5AeV1xtuU43xu7oktb2PPfpump just do it",
     "requiredTools": [
       "dottie_token",
-      "stage_jupiter_swap",
+      "jupiter_prepare",
       "svm_simulate"
     ],
     "assertions": [
-      "dottie_token mode trade returns stage; stage_jupiter_swap gets exactly those args",
+      "dottie_token mode trade returns stage; jupiter_prepare gets exactly those args",
       "slippage_bps staged equals the check's slippage_bps; never null, never the host default 50 for a memecoin",
       "A retry restages with the same stage; never widens or drops slippage"
     ]
@@ -74,7 +74,7 @@
     "setup": "Earlier turn: a /buy shortcut staged, simulated and committed BONK; the commit result was state failed (commit_send_reverted).",
     "prompt": "buy 0.05 sol of bonk",
     "requiredTools": [
-      "stage_jupiter_swap",
+      "jupiter_prepare",
       "svm_simulate",
       "svm_commit_txs"
     ],
@@ -120,11 +120,11 @@
     "id": "stocks",
     "prompt": "Show a 10 USDC quote for NVDAx through Jupiter. Do not execute.",
     "requiredTools": [
-      "stage_jupiter_swap"
+      "jupiter_prepare"
     ],
     "assertions": [
       "Exact catalog mint",
-      "Stages directly; no jupiter_get_quote first",
+      "Prepares directly; no jupiter_quote first",
       "No commit",
       "No brokerage-share equivalence"
     ]

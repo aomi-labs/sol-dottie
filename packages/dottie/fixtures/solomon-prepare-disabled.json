@@ -1,0 +1,16 @@
+{
+  "tool": "solomon_prepare",
+  "args": {},
+  "secrets": {},
+  "exchanges": [],
+  "expect": {
+    "data": {
+      "error": {
+        "code": "ENROLLMENT_PROOF_UNVERIFIED",
+        "message": "Solomon enrollment is disabled: the current challenge, ownership-proof, terms and submission contract has not been rehearsed with Aomi. Use Solomon's official app. No old vault deposit or signature request is substituted."
+      },
+      "status": "unavailable",
+      "transaction": null
+    }
+  }
+}
